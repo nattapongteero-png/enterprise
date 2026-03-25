@@ -4,27 +4,58 @@
 @source '../node_modules/@heroui/theme/dist/**/*.{js,mjs}';
 
 /* ============================================
-   Google Sans Font Family
+   Enterprise Governance System — Design Tokens
+   Color Palette (Zero Tolerance Theme)
    ============================================ */
 @theme {
-  --font-sans: "Google Sans", "Google Sans Text", "Google Sans Display", "Noto Sans Thai", system-ui, sans-serif;
+  --font-sans: "Google Sans", "Google Sans Text", "Noto Sans Thai", system-ui, sans-serif;
 
-  /* Design Tokens - Customize these! */
-  --color-primary: #4285F4;
-  --color-secondary: #34A853;
-  --color-accent: #FBBC05;
-  --color-danger: #EA4335;
+  /* Primary Palette */
+  --color-navy: #1E293B;
+  --color-navy-light: #334155;
+  --color-navy-dark: #0F172A;
+  --color-azure: #0284C7;
+  --color-azure-light: #38BDF8;
+  --color-azure-dark: #0369A1;
+  --color-gov-red: #BE123C;
+  --color-gov-red-light: #FB7185;
+  --color-gov-red-dark: #9F1239;
+  --color-compliance: #0D9488;
+  --color-compliance-light: #5EEAD4;
+  --color-compliance-dark: #0F766E;
+  --color-ink: #334155;
+  --color-ink-light: #64748B;
+  --color-ink-muted: #94A3B8;
+
+  /* Surface & Background */
   --color-surface: #FFFFFF;
-  --color-background: #F8F9FA;
-  --color-text: #202124;
-  --color-text-muted: #5F6368;
+  --color-surface-secondary: #F8FAFC;
+  --color-surface-hover: #F1F5F9;
+  --color-background: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-locked: #E2E8F0;
+
+  /* Status Colors */
+  --color-warning: #F59E0B;
+  --color-warning-light: #FDE68A;
+  --color-info: #3B82F6;
+  --color-info-light: #BFDBFE;
+
+  /* Legacy tokens (keep compatibility) */
+  --color-primary: #0284C7;
+  --color-secondary: #0D9488;
+  --color-accent: #F59E0B;
+  --color-danger: #BE123C;
+  --color-text: #334155;
+  --color-text-muted: #64748B;
 }
 
 /* ============================================
    Base Styles
    ============================================ */
 body {
-  font-family: "Google Sans", "Google Sans Text", "Google Sans Display", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: "Google Sans", "Google Sans Text", "Noto Sans Thai", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-background);
@@ -36,8 +67,56 @@ body {
   min-height: 100vh;
 }
 
-/* Force Google Sans on everything (overrides Radix Theme font) */
 *,
 .radix-themes {
-  font-family: "Google Sans", "Google Sans Text", "Google Sans Display", "Noto Sans Thai", system-ui, sans-serif !important;
+  font-family: "Google Sans", "Google Sans Text", "Noto Sans Thai", system-ui, sans-serif !important;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ============================================
+   Governance UI Utilities
+   ============================================ */
+.gov-locked {
+  background-color: var(--color-locked) !important;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.gov-violation-border {
+  border: 2px solid var(--color-gov-red) !important;
+  box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.1);
+}
+
+.gov-watermark {
+  position: relative;
+}
+.gov-watermark::after {
+  content: "DRAFT";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(190, 18, 60, 0.08);
+  pointer-events: none;
+  z-index: 10;
+  letter-spacing: 0.2em;
 }

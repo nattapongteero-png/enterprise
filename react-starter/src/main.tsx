@@ -1,55 +1,90 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { HeroUIProvider } from "@heroui/react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { Theme as RadixTheme } from "@radix-ui/themes";
-import App from "./App.tsx";
-import Playground from "./pages/Playground.tsx";
-import DocsIndex from "./pages/docs/DocsIndex.tsx";
-import DocEmbed from "./pages/docs/DocEmbed.tsx";
 import "./index.css";
 import "@radix-ui/themes/styles.css";
 
-// MUI theme with Google Sans
+// Layout
+import AppShell from "./components/layout/AppShell";
+
+// Auth
+import LoginPage from "./pages/auth/LoginPage";
+import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
+
+// Dashboard / System
+import DashboardPage from "./pages/dashboard/DashboardPage";
+import NotificationsPage from "./pages/dashboard/NotificationsPage";
+import MyTasksPage from "./pages/dashboard/MyTasksPage";
+
+// Master Data
+import UsersPage from "./pages/master/UsersPage";
+import RolesPage from "./pages/master/RolesPage";
+import CustomersPage from "./pages/master/CustomersPage";
+import ProductsPage from "./pages/master/ProductsPage";
+import PackagesPage from "./pages/master/PackagesPage";
+import MandayRatesPage from "./pages/master/MandayRatesPage";
+import WorkflowsPage from "./pages/master/WorkflowsPage";
+import ItemCatalogPage from "./pages/master/ItemCatalogPage";
+import CostCategoriesPage from "./pages/master/CostCategoriesPage";
+import VisitTypesPage from "./pages/master/VisitTypesPage";
+import DocRunningRulesPage from "./pages/master/DocRunningRulesPage";
+
+// Projects
+import ProjectListPage from "./pages/projects/ProjectListPage";
+import ProjectCreatePage from "./pages/projects/ProjectCreatePage";
+import ProjectDetailPage from "./pages/projects/ProjectDetailPage";
+
+// Site Visits
+import SiteVisitListPage from "./pages/visits/SiteVisitListPage";
+import SiteVisitCreatePage from "./pages/visits/SiteVisitCreatePage";
+import SiteVisitDetailPage from "./pages/visits/SiteVisitDetailPage";
+
+// Revisit
+import RevisitManagementPage from "./pages/revisit/RevisitManagementPage";
+
+// Activation
+import ActivationListPage from "./pages/activation/ActivationListPage";
+import ActivationCreatePage from "./pages/activation/ActivationCreatePage";
+
+// Donation
+import DonationListPage from "./pages/donation/DonationListPage";
+import DonationCreatePage from "./pages/donation/DonationCreatePage";
+
+// Handover
+import HandoverListPage from "./pages/handover/HandoverListPage";
+
+// Cost & Finance
+import ExpenseListPage from "./pages/cost/ExpenseListPage";
+import CostSummaryPage from "./pages/cost/CostSummaryPage";
+import GuaranteePage from "./pages/cost/GuaranteePage";
+
+// Governance
+import GovernanceDashboardPage from "./pages/governance/GovernanceDashboardPage";
+import ViolationLogPage from "./pages/governance/ViolationLogPage";
+import AuditLogPage from "./pages/governance/AuditLogPage";
+
+// Reports
+import ReportsPage from "./pages/reports/ReportsPage";
+
+// MUI theme
 const muiTheme = createTheme({
   typography: {
-    fontFamily: '"Google Sans", "Google Sans Text", "Google Sans Display", "Noto Sans Thai", system-ui, sans-serif',
+    fontFamily: '"Google Sans", "Google Sans Text", "Noto Sans Thai", system-ui, sans-serif',
   },
   palette: {
-    primary: { main: "#4285F4" },
-    secondary: { main: "#34A853" },
-    error: { main: "#EA4335" },
-    warning: { main: "#FBBC05" },
+    primary: { main: "#0284C7" },
+    secondary: { main: "#0D9488" },
+    error: { main: "#BE123C" },
+    warning: { main: "#F59E0B" },
   },
 });
 
-// All HeroUI component doc URLs
-const heroUIDocs: Record<string, { title: string; url: string }> = {
-  input:        { title: "Input",       url: "https://www.heroui.com/docs/components/input" },
-  button:       { title: "Button",      url: "https://www.heroui.com/docs/components/button" },
-  select:       { title: "Select",      url: "https://www.heroui.com/docs/components/select" },
-  checkbox:     { title: "Checkbox",    url: "https://www.heroui.com/docs/components/checkbox" },
-  switch:       { title: "Switch",      url: "https://www.heroui.com/docs/components/switch" },
-  slider:       { title: "Slider",      url: "https://www.heroui.com/docs/components/slider" },
-  textarea:     { title: "Textarea",    url: "https://www.heroui.com/docs/components/textarea" },
-  card:         { title: "Card",        url: "https://www.heroui.com/docs/components/card" },
-  modal:        { title: "Modal",       url: "https://www.heroui.com/docs/components/modal" },
-  table:        { title: "Table",       url: "https://www.heroui.com/docs/components/table" },
-  tabs:         { title: "Tabs",        url: "https://www.heroui.com/docs/components/tabs" },
-  navbar:       { title: "Navbar",      url: "https://www.heroui.com/docs/components/navbar" },
-  dropdown:     { title: "Dropdown",    url: "https://www.heroui.com/docs/components/dropdown" },
-  avatar:       { title: "Avatar",      url: "https://www.heroui.com/docs/components/avatar" },
-  chip:         { title: "Chip",        url: "https://www.heroui.com/docs/components/chip" },
-  spinner:      { title: "Spinner",     url: "https://www.heroui.com/docs/components/spinner" },
-  "date-picker": { title: "Date Picker", url: "https://www.heroui.com/docs/components/date-picker" },
-  tooltip:      { title: "Tooltip",     url: "https://www.heroui.com/docs/components/tooltip" },
-};
-
-function DocPage({ component }: { component: string }) {
-  const doc = heroUIDocs[component];
-  if (!doc) return <div className="p-8">ไม่พบคอมโพเนนต์</div>;
-  return <DocEmbed title={`${doc.title} — HeroUI`} url={doc.url} />;
+/** Wrap page in AppShell layout */
+function Layout({ children }: { children: React.ReactNode }) {
+  return <AppShell>{children}</AppShell>;
 }
 
 createRoot(document.getElementById("root")!).render(
@@ -59,16 +94,70 @@ createRoot(document.getElementById("root")!).render(
         <ThemeProvider theme={muiTheme}>
           <RadixTheme accentColor="blue" radius="medium">
             <Routes>
-              <Route path="/" element={<App />} />
-              <Route path="/playground" element={<Playground />} />
-              <Route path="/docs" element={<DocsIndex />} />
-              {Object.keys(heroUIDocs).map((key) => (
-                <Route
-                  key={key}
-                  path={`/docs/${key}`}
-                  element={<DocPage component={key} />}
-                />
-              ))}
+              {/* Auth (no layout) */}
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/auth/forgot-password" element={<ForgotPasswordPage />} />
+
+              {/* Redirect root to dashboard */}
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+              {/* Dashboard / System */}
+              <Route path="/dashboard" element={<Layout><DashboardPage /></Layout>} />
+              <Route path="/notifications" element={<Layout><NotificationsPage /></Layout>} />
+              <Route path="/tasks" element={<Layout><MyTasksPage /></Layout>} />
+
+              {/* Master Data */}
+              <Route path="/master/users" element={<Layout><UsersPage /></Layout>} />
+              <Route path="/master/roles" element={<Layout><RolesPage /></Layout>} />
+              <Route path="/master/customers" element={<Layout><CustomersPage /></Layout>} />
+              <Route path="/master/products" element={<Layout><ProductsPage /></Layout>} />
+              <Route path="/master/packages" element={<Layout><PackagesPage /></Layout>} />
+              <Route path="/master/manday-rates" element={<Layout><MandayRatesPage /></Layout>} />
+              <Route path="/master/workflows" element={<Layout><WorkflowsPage /></Layout>} />
+              <Route path="/master/items" element={<Layout><ItemCatalogPage /></Layout>} />
+              <Route path="/master/cost-categories" element={<Layout><CostCategoriesPage /></Layout>} />
+              <Route path="/master/visit-types" element={<Layout><VisitTypesPage /></Layout>} />
+              <Route path="/master/doc-rules" element={<Layout><DocRunningRulesPage /></Layout>} />
+
+              {/* Projects */}
+              <Route path="/projects" element={<Layout><ProjectListPage /></Layout>} />
+              <Route path="/projects/create" element={<Layout><ProjectCreatePage /></Layout>} />
+              <Route path="/projects/:id" element={<Layout><ProjectDetailPage /></Layout>} />
+
+              {/* Site Visits */}
+              <Route path="/visits" element={<Layout><SiteVisitListPage /></Layout>} />
+              <Route path="/visits/create" element={<Layout><SiteVisitCreatePage /></Layout>} />
+              <Route path="/visits/:id" element={<Layout><SiteVisitDetailPage /></Layout>} />
+
+              {/* Revisit */}
+              <Route path="/revisit" element={<Layout><RevisitManagementPage /></Layout>} />
+
+              {/* Activation */}
+              <Route path="/activation" element={<Layout><ActivationListPage /></Layout>} />
+              <Route path="/activation/create" element={<Layout><ActivationCreatePage /></Layout>} />
+
+              {/* Donation */}
+              <Route path="/donation" element={<Layout><DonationListPage /></Layout>} />
+              <Route path="/donation/create" element={<Layout><DonationCreatePage /></Layout>} />
+
+              {/* Handover */}
+              <Route path="/handover" element={<Layout><HandoverListPage /></Layout>} />
+
+              {/* Cost & Finance */}
+              <Route path="/expenses" element={<Layout><ExpenseListPage /></Layout>} />
+              <Route path="/expenses/summary" element={<Layout><CostSummaryPage /></Layout>} />
+              <Route path="/guarantee" element={<Layout><GuaranteePage /></Layout>} />
+
+              {/* Governance */}
+              <Route path="/governance" element={<Layout><GovernanceDashboardPage /></Layout>} />
+              <Route path="/governance/violations" element={<Layout><ViolationLogPage /></Layout>} />
+              <Route path="/governance/audit" element={<Layout><AuditLogPage /></Layout>} />
+
+              {/* Reports */}
+              <Route path="/reports" element={<Layout><ReportsPage /></Layout>} />
+
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </RadixTheme>
         </ThemeProvider>

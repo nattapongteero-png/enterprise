@@ -1,0 +1,104 @@
+import { useState } from "react";
+import { Search, Plus, Pencil, Eye } from "lucide-react";
+
+const mockCategories = [
+  { id: "CST001", name: "ค่าเดินทาง", expenseType: "Variable", status: "Active" },
+  { id: "CST002", name: "ค่าที่พัก", expenseType: "Variable", status: "Active" },
+  { id: "CST003", name: "ค่าเบี้ยเลี้ยง", expenseType: "Fixed", status: "Active" },
+  { id: "CST004", name: "ค่าน้ำมัน", expenseType: "Variable", status: "Active" },
+  { id: "CST005", name: "ค่าทางด่วน", expenseType: "Variable", status: "Active" },
+  { id: "CST006", name: "ค่าอุปกรณ์", expenseType: "Fixed", status: "Inactive" },
+  { id: "CST007", name: "อื่นๆ", expenseType: "Variable", status: "Active" },
+];
+
+export default function CostCategoriesPage() {
+  const [search, setSearch] = useState("");
+
+  const filtered = mockCategories.filter(
+    (c) =>
+      c.name.includes(search) ||
+      c.id.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold" style={{ color: "#1E293B" }}>หมวดต้นทุน</h1>
+        <p className="text-sm mt-1" style={{ color: "#334155" }}>จัดการหมวดหมู่ค่าใช้จ่ายและต้นทุน</p>
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <input
+            type="text"
+            placeholder="ค้นหาหมวดต้นทุน..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-sky-500"
+            style={{ borderColor: "#E2E8F0" }}
+          />
+        </div>
+        <button
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white"
+          style={{ backgroundColor: "#0284C7" }}
+        >
+          <Plus className="w-4 h-4" />
+          เพิ่มข้อมูล
+        </button>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm overflow-hidden" style={{ border: "1px solid #E2E8F0" }}>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="bg-slate-50 text-left">
+              <th className="px-4 py-3 font-medium text-slate-500">รหัส</th>
+              <th className="px-4 py-3 font-medium text-slate-500">ชื่อหมวด</th>
+              <th className="px-4 py-3 font-medium text-slate-500">ประเภทค่าใช้จ่าย</th>
+              <th className="px-4 py-3 font-medium text-slate-500">สถานะ</th>
+              <th className="px-4 py-3 font-medium text-slate-500">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y" style={{ borderColor: "#E2E8F0" }}>
+            {filtered.map((c) => (
+              <tr key={c.id} className="hover:bg-slate-50 transition-colors">
+                <td className="px-4 py-3 font-mono text-xs" style={{ color: "#334155" }}>{c.id}</td>
+                <td className="px-4 py-3 font-medium" style={{ color: "#1E293B" }}>{c.name}</td>
+                <td className="px-4 py-3">
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                      c.expenseType === "Fixed" ? "bg-purple-50 text-purple-700" : "bg-sky-50 text-sky-700"
+                    }`}
+                  >
+                    {c.expenseType === "Fixed" ? "คงที่" : "ผันแปร"}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                      c.status === "Active"
+                        ? "bg-teal-50 text-teal-700"
+                        : "bg-rose-50 text-rose-700"
+                    }`}
+                  >
+                    {c.status === "Active" ? "ใช้งาน" : "ปิดใช้งาน"}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-1">
+                    <button className="p-1.5 rounded-md hover:bg-slate-100 transition-colors" style={{ color: "#334155" }}>
+                      <Eye className="w-4 h-4" />
+                    </button>
+                    <button className="p-1.5 rounded-md hover:bg-slate-100 transition-colors" style={{ color: "#334155" }}>
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
