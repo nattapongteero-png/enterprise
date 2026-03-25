@@ -89,7 +89,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/enterprise">
       <HeroUIProvider>
         <ThemeProvider theme={muiTheme}>
           <RadixTheme accentColor="blue" radius="medium">
